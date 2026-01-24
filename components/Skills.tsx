@@ -57,7 +57,7 @@ export default function Skills() {
                             </div>
 
                             <div className="font-mono text-xs text-green-400 bg-black/60 p-4 rounded-lg border border-green-500/20 mb-6 flex-grow overflow-hidden select-none">
-                                <p opacity="0.5">; x86 Assembly</p>
+                                <p className="opacity-50">; x86 Assembly</p>
                                 <p>section .text</p>
                                 <p>&nbsp;&nbsp;global _start</p>
                                 <p>_start:</p>
