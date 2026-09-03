@@ -1,119 +1,185 @@
-const projects = [
-    {
-        title: "TORCS-AI-Car-Control",
-        desc: "Developed a high-performance autonomous driving agent using XGBoost regressors to predict real-time steering, acceleration, and braking.",
-        techs: ["Python", "ML", "TORCS"],
-        link: "https://github.com/rayyankhan33/TORCS-AI-Car-Control",
-        featured: true
-    },
-    {
-        title: "Personal RAG Assistant",
-        desc: "High-performance RAG system using LangChain & Gemini 2.5 Flash. features a custom batch engine with intelligent rate-limiting to prevent 429 errors.",
-        techs: ["LangChain", "Gemini 2.5", "Streamlit", "Vector DB"],
-        link: "https://github.com/rayyankhan33/personal-rag-bot-",
-        variant: "pulse"
-    },
-    {
-        title: "Blood-Donation-Management-System",
-        desc: "A comprehensive MERN-stack application designed to streamline blood donation workflows. Features include real-time inventory tracking, user authentication, and automated donor matching.",
-        techs: ["MongoDB", "Express", "React", "Node.js", "JavaScript"],
-        link: "https://github.com/rayyankhan33/Blood-Donation-Management-System"
-    },
-    {
-        title: "Space-Shooter-ASM",
-        desc: "A retro space shooter game built entirely in x86 Assembly (MASM/Irvine32). Demonstrates deep understanding of computer architecture, memory management, and hardware-level interrupts.",
-        techs: ["x86 Assembly", "MASM", "Low-level"],
-        link: "https://github.com/rayyankhan33/Space-Shooter-ASM",
-        variant: "matrix"
-    },
-];
+'use client';
+
+import { motion } from 'framer-motion';
 
 export default function Projects() {
-    return (
-        <section id="projects" className="py-20 px-6 relative">
-            <div className="max-w-7xl mx-auto">
-                <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-                    <span className="bg-gradient-to-r from-electric-blue to-purple-500 bg-clip-text text-transparent">
-                        Projects
-                    </span>
-                </h2>
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project, idx) => {
-                        const isFeatured = project.featured;
+  const item = {
+    hidden: { opacity: 0, y: 40 },
+    show: { opacity: 1, y: 0 }
+  };
 
-                        return (
-                            <a
-                                key={idx}
-                                href={project.link || "#"}
-                                target={project.link ? "_blank" : undefined}
-                                rel={project.link ? "noopener noreferrer" : undefined}
-                                className={`group relative p-8 rounded-2xl bg-white/5 border transition-all duration-300 hover:-translate-y-2 overflow-hidden block
-                                ${isFeatured
-                                        ? "border-electric-blue shadow-[0_0_15px_rgba(0,255,255,0.2)] hover:shadow-[0_0_30px_rgba(0,255,255,0.4)]"
-                                        : project.variant === "matrix"
-                                            ? "border-green-500/30 hover:border-green-500 hover:shadow-[0_0_15px_rgba(34,197,94,0.3)]"
-                                            : project.variant === "pulse"
-                                                ? "border-electric-blue/30 shadow-[0_0_10px_rgba(0,255,255,0.1)] hover:shadow-[0_0_20px_rgba(0,255,255,0.3)] animate-pulse"
-                                                : "border-white/10 hover:border-electric-blue/50"
-                                    }
-                            `}
-                            >
-                                <div className={`absolute inset-0 transition-opacity duration-500 opacity-0 group-hover:opacity-100
-                                    ${project.variant === "matrix"
-                                        ? "bg-green-500/5"
-                                        : project.variant === "pulse"
-                                            ? "bg-electric-blue/5"
-                                            : "bg-gradient-to-b from-electric-blue/5 to-transparent"
-                                    }
-                                `}></div>
+  return (
+    <section id="projects" className="py-24 px-6">
+      <div className="text-center mb-16">
+        <p className="uppercase tracking-widest text-xs text-amber mb-2">
+          WHAT I'VE BUILT
+        </p>
+        <h2 className="section-heading gradient-text text-4xl md:text-5xl font-bold mb-4">
+          Projects
+        </h2>
+        <p className="text-text-secondary max-w-2xl mx-auto text-center">
+          From AI-powered document processing to real-time computer vision
+        </p>
+      </div>
 
-                                <div className="relative z-10">
-                                    <div className="flex justify-between items-start mb-4">
-                                        <h3 className={`text-2xl font-semibold transition-colors ${project.variant === "matrix" ? "text-green-400 font-mono tracking-tighter" :
-                                                project.variant === "pulse" ? "text-white group-hover:text-electric-blue" :
-                                                    "text-white group-hover:text-electric-blue"
-                                            }`}>
-                                            {project.variant === "matrix" ? "> " + project.title : project.title}
-                                        </h3>
-                                        {isFeatured && (
-                                            <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-black bg-electric-blue rounded-full">
-                                                Featured
-                                            </span>
-                                        )}
-                                        {project.variant === "pulse" && (
-                                            <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-electric-blue border border-electric-blue rounded-full bg-electric-blue/10 whitespace-nowrap animate-pulse">
-                                                API Rate-Limit Managed
-                                            </span>
-                                        )}
-                                        {project.variant === "matrix" && (
-                                            <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-green-500 border border-green-500 rounded font-mono animate-pulse">
-                                                SYS.ASM
-                                            </span>
-                                        )}
-                                    </div>
-
-                                    <p className="text-gray-400 mb-6 leading-relaxed">
-                                        {project.desc}
-                                    </p>
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.techs.map((tech) => (
-                                            <span key={tech} className={`px-3 py-1 text-xs font-medium rounded-full border 
-                                                ${project.variant === "matrix"
-                                                    ? "bg-green-900/20 text-green-400 border-green-500/30 font-mono"
-                                                    : "bg-electric-blue/10 text-electric-blue border-electric-blue/20"
-                                                }
-                                            `}>
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </a>
-                        )
-                    })}
-                </div>
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-100px" }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto"
+      >
+        {/* Project 1 (Featured) */}
+        <motion.a
+          href="https://github.com/rayyankhan33"
+          target="_blank"
+          rel="noopener noreferrer"
+          variants={item}
+          className="group glass-card gradient-border md:col-span-3 flex flex-col md:flex-row gap-6 p-6 md:p-8 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+        >
+          <div className="absolute top-6 right-6 flex items-center gap-2">
+            <span className="bg-gradient-to-r from-violet to-cyan text-white text-xs font-bold px-3 py-1 rounded-full">
+              Featured
+            </span>
+            <span className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1 rounded-full">
+              2026
+            </span>
+          </div>
+          
+          <div className="md:w-1/2 rounded-xl bg-gradient-to-br from-cyan/20 to-violet/20 border border-white/5 min-h-[250px] flex items-center justify-center relative overflow-hidden group-hover:border-cyan/30 transition-colors">
+            <div className="absolute inset-0 bg-cyan/10 opacity-0 group-hover:opacity-100 transition-opacity blur-xl"></div>
+            {/* Image Placeholder */}
+            <svg className="w-16 h-16 text-cyan/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          
+          <div className="md:w-1/2 flex flex-col justify-center pt-4 md:pt-0">
+            <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-cyan transition-colors flex items-center gap-2">
+              Factory Compliance & Alert Escalation System
+              <svg className="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </h3>
+            <p className="text-text-secondary text-sm leading-relaxed mb-6">
+              Led end-to-end project design of a 5-module real-time computer vision pipeline. Designed a severity engine mapping violations to LOW/MEDIUM/HIGH/CRITICAL tiers, a FastAPI live dashboard with MJPEG streaming and SSE alert timelines, and a SQLite audit log with CSV export.
+            </p>
+            <div className="flex flex-wrap gap-2 mt-auto">
+              {['Python', 'YOLOv8', 'OpenCV', 'FastAPI', 'SQLite'].map(tech => (
+                <span key={tech} className="skill-tag text-xs border border-cyan/20 text-cyan bg-cyan/5 px-2.5 py-1 rounded-full">
+                  {tech}
+                </span>
+              ))}
             </div>
-        </section>
-    );
+          </div>
+        </motion.a>
+
+        {/* Project 2 */}
+        <motion.a
+          href="https://github.com/rayyankhan33"
+          target="_blank"
+          rel="noopener noreferrer"
+          variants={item}
+          className="group glass-card gradient-border flex flex-col p-6 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+        >
+          <div className="absolute top-6 right-6 flex items-center gap-2">
+             <span className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1 rounded-full">
+              2026
+            </span>
+            <svg className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-violet" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </div>
+          
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-violet transition-colors pr-16 mt-2">
+            AI Invoice Audit System
+          </h3>
+          <p className="text-text-secondary text-sm leading-relaxed mb-6 flex-grow">
+            Architected and shipped a full-stack AI document auditing application — Flask REST API backend, static Tailwind frontend, and Dockerized deployment. Integrated company-policy validation, budget limits, and duplicate detection.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-auto">
+            {['Python', 'Flask', 'Gemini API', 'Docker', 'Tailwind CSS', 'SQLite'].map(tech => (
+              <span key={tech} className="skill-tag text-xs border border-violet/20 text-violet-light bg-violet/5 px-2.5 py-1 rounded-full">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </motion.a>
+
+        {/* Project 3 */}
+        <motion.a
+          href="https://github.com/rayyankhan33"
+          target="_blank"
+          rel="noopener noreferrer"
+          variants={item}
+          className="group glass-card gradient-border flex flex-col p-6 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+        >
+          <div className="absolute top-6 right-6 flex items-center gap-2">
+             <span className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1 rounded-full">
+              2025
+            </span>
+            <svg className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </div>
+          
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-amber transition-colors pr-16 mt-2">
+            Personal RAG Assistant
+          </h3>
+          <p className="text-text-secondary text-sm leading-relaxed mb-6 flex-grow">
+            Architected a multi-turn PDF Q&A chatbot with chunked embedding, in-memory vector retrieval, and session-state caching — keeping API usage 100% within free-tier constraints.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-auto">
+            {['Python', 'LangChain', 'Gemini 2.5 Flash', 'Streamlit'].map(tech => (
+              <span key={tech} className="skill-tag text-xs border border-amber/20 text-amber bg-amber/5 px-2.5 py-1 rounded-full">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </motion.a>
+
+        {/* Project 4 */}
+        <motion.a
+          href="https://github.com/rayyankhan33"
+          target="_blank"
+          rel="noopener noreferrer"
+          variants={item}
+          className="group glass-card gradient-border flex flex-col p-6 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
+        >
+          <div className="absolute top-6 right-6 flex items-center gap-2">
+             <span className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1 rounded-full">
+              2025
+            </span>
+            <svg className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-rose" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </div>
+          
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-rose transition-colors pr-16 mt-2">
+            Social Media Feed Engine
+          </h3>
+          <p className="text-text-secondary text-sm leading-relaxed mb-6 flex-grow">
+            Designed a randomized BST (Treap) combining timestamp ordering with popularity ranking, scaled to 1M+ Reddit posts with a full performance dashboard.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-auto">
+            {['Python', 'Pandas', 'Matplotlib', 'Kaggle API'].map(tech => (
+              <span key={tech} className="skill-tag text-xs border border-rose/20 text-rose bg-rose/5 px-2.5 py-1 rounded-full">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </motion.a>
+      </motion.div>
+    </section>
+  );
 }
