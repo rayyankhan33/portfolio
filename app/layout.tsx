@@ -1,60 +1,68 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Arimo, Saira } from "next/font/google";
 import "./globals.css";
 
+// Saira (variable width + weight) stands in for the PSP's New Rodin DB:
+// the same squarish, slightly extended letterforms. Arimo is the Helvetica-like
+// face used for the start-up credits.
+const saira = Saira({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-saira",
+  display: "swap",
+});
+
+const arimo = Arimo({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-arimo",
+  display: "swap",
+});
+
+const title = "Rayyan Khan — AI/Software Engineer & Technical Project Manager";
+const description =
+  "Portfolio of M. Rayyan Khan, a FAST-NUCES Computer Science student building computer-vision safety systems, LLM tool-calling agents and RAG assistants, and managing their delivery. Presented as a PSP-style cross media bar.";
+
 export const metadata: Metadata = {
-  title: "M. Rayyan Khan | AI Engineer & Technical Project Manager",
-  description:
-    "Results-driven Computer Science graduate specializing in AI/ML engineering, technical project management, full-stack development, and agile delivery. Portfolio showcasing production-grade AI systems, computer vision pipelines, and enterprise software solutions.",
+  metadataBase: new URL("https://portfolio33-sigma.vercel.app"),
+  title,
+  description,
+  applicationName: "Rayyan Khan Portfolio",
+  authors: [{ name: "M. Rayyan Khan", url: "https://github.com/rayyankhan33" }],
   keywords: [
-    "AI Engineer",
-    "Technical Project Manager",
-    "Full Stack Developer",
-    "Product Designer",
-    "Machine Learning",
-    "Computer Vision",
-    "RAG Systems",
-    "Python",
-    "React",
-    "Next.js",
+    "Rayyan Khan",
+    "AI engineer",
+    "technical project manager",
+    "computer vision",
+    "YOLOv8",
+    "LangChain",
+    "RAG",
+    "FastAPI",
     "FAST-NUCES",
+    "Islamabad",
   ],
-  authors: [{ name: "M. Rayyan Khan" }],
   openGraph: {
-    title: "M. Rayyan Khan | AI Engineer & Technical Project Manager",
-    description:
-      "Portfolio of M. Rayyan Khan — AI/ML Engineer, Technical Project Manager, and Full-Stack Developer.",
     type: "website",
-    url: "https://portfolio33-sigma.vercel.app",
+    url: "/",
+    title,
+    description,
+    siteName: "Rayyan Khan Portfolio",
   },
+  twitter: { card: "summary_large_image", title, description },
+  alternates: { canonical: "/" },
 };
 
-import Navbar from "@/components/Navbar";
-import FloatingTags from "@/components/FloatingTags";
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#000000",
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased bg-background text-foreground">
-        <Navbar />
-        <FloatingTags />
-        {children}
-      </body>
+    <html lang="en" className={`${saira.variable} ${arimo.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
