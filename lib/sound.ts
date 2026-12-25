@@ -182,12 +182,16 @@ class PSPSound {
     src.start();
   }
 
-  /** Start-up chime, scheduled against the boot animation timeline (seconds). */
-  playBoot() {
+  /**
+   * Start-up chime, scheduled against the boot animation timeline (seconds).
+   * `offset` starts it part-way through, when sound is turned on mid-animation.
+   */
+  playBoot(offset = 0) {
     if (!this.bootSound || !this.ctx || !this.master || !this.reverb) return;
     const ctx = this.ctx;
+    if (offset > 7.4) return;
     this.stopBoot(0);
-    const t0 = ctx.currentTime + 0.03;
+    const t0 = ctx.currentTime + 0.03 - offset;
     const bus = ctx.createGain();
     bus.gain.value = 0.9;
     bus.connect(this.master);

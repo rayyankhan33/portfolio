@@ -25,6 +25,16 @@ export default function BootSequence({ reduced, onDone }: Props) {
   const coarse = useMediaQuery("(pointer: coarse)");
   const doneRef = useRef(false);
   const startRef = useRef(0);
+  // Browsers only let audio start after a click, tap or key press. Try anyway
+  // (Chrome allows it on sites you visit often); if it's blocked, the first
+  // press turns the chime on, joining the animation where it is, and later
+  // presses skip.
+  const [needsTap, setNeedsTap] = useState(() => {
+    if (reduced || !sound.bootSound) return false;
+    sound.unlock();
+    return !sound.unlocked;
+  });
+  const needsTapRef = useRef(needsTap);
 
   const finish = useCallback(
     (skipped: boolean) => {
@@ -47,6 +57,13 @@ export default function BootSequence({ reduced, onDone }: Props) {
 
   const skip = useCallback(() => {
     if (leaving || doneRef.current) return;
+    if (needsTapRef.current) {
+      needsTapRef.current = false;
+      setNeedsTap(false);
+      sound.unlock();
+      sound.playBoot((performance.now() - startRef.current) / 1000);
+      return;
+    }
     if (performance.now() - startRef.current < 450) return;
     setLeaving(true);
     sound.stopBoot(380);
@@ -93,7 +110,13 @@ export default function BootSequence({ reduced, onDone }: Props) {
       </div>
       <div className="boot-dim" />
       <p className="boot-skip" aria-hidden="true">
-        {coarse ? "Tap to skip" : "Press any button to skip"}
+        {needsTap
+          ? coarse
+            ? "Tap for sound"
+            : "Press any button for sound"
+          : coarse
+            ? "Tap to skip"
+            : "Press any button to skip"}
       </p>
     </div>
   );
