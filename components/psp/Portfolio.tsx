@@ -7,12 +7,11 @@ import { sound } from "@/lib/sound";
 import { useMediaQuery } from "@/lib/hooks";
 import { IconDefs } from "./Icons";
 import WaveCanvas from "./WaveCanvas";
-import PowerScreen from "./PowerScreen";
 import BootSequence from "./BootSequence";
 import StatusBar from "./StatusBar";
 import XMB from "./XMB";
 
-type Phase = "init" | "power" | "boot" | "xmb";
+type Phase = "init" | "boot" | "xmb";
 
 export default function Portfolio() {
   const { settings, update, loaded } = useSettings();
@@ -37,7 +36,8 @@ export default function Portfolio() {
   if (phase === "init" && loaded) {
     const s = settings.startup;
     const skip = s === "off" || (s === "session" && hasBootedThisSession());
-    setPhase(skip ? "xmb" : "power");
+    if (!skip) markBooted();
+    setPhase(skip ? "xmb" : "boot");
   }
 
   const color = resolveColor(eff.color, now);
@@ -71,11 +71,6 @@ export default function Portfolio() {
     [update],
   );
 
-  const powerOn = useCallback(() => {
-    markBooted();
-    setPhase("boot");
-  }, []);
-
   const bootDone = useCallback((skipped: boolean) => {
     setArrival(skipped ? "cut" : "boot");
     setPhase("xmb");
@@ -85,13 +80,6 @@ export default function Portfolio() {
     sound.unlock();
     setPhase("boot");
   }, []);
-
-  const soundOn = eff.keyTone === "on" || eff.bootSound === "on";
-  const toggleSound = useCallback(() => {
-    const next = soundOn ? "off" : "on";
-    update("keyTone", next);
-    update("bootSound", next);
-  }, [soundOn, update]);
 
   return (
     <div className="psp" data-phase={phase} data-arrival={arrival}>
@@ -117,7 +105,6 @@ export default function Portfolio() {
           <StatusBar clock={eff.clock} />
         </>
       )}
-      {phase === "power" && <PowerScreen onPower={powerOn} soundOn={soundOn} onToggleSound={toggleSound} />}
       {phase === "boot" && <BootSequence reduced={reduced} onDone={bootDone} />}
     </div>
   );

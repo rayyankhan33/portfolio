@@ -169,7 +169,7 @@ export const CATEGORIES: Category[] = [
             id: "startup",
             label: "Start-up Screen",
             setting: "startup",
-            description: "When the power-on screen and start-up animation appear.",
+            description: "When the start-up animation plays.",
           },
           {
             id: "clock",

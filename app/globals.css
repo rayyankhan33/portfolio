@@ -1113,119 +1113,6 @@ button {
   font-size: clamp(14px, calc(var(--u) * 11), 20px);
 }
 
-/* power screen ------------------------------------------------------------ */
-
-.power {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  color: #c9cdd2;
-}
-
-.power-main {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: radial-gradient(60% 50% at 50% 52%, #0c0d10, #000 75%);
-  cursor: pointer;
-}
-
-.power-main:focus-visible {
-  outline: none;
-}
-
-.power-main:focus-visible .power-hint {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-.power-led {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #1c3a22;
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.8);
-  transition:
-    background 120ms,
-    box-shadow 160ms;
-}
-
-.power[data-pressed="1"] .power-led {
-  background: #5dff7a;
-  box-shadow:
-    0 0 8px #5dff7a,
-    0 0 22px rgba(93, 255, 122, 0.6);
-}
-
-.power-word {
-  font-size: 11px;
-  letter-spacing: 0.4em;
-  margin-right: -0.4em;
-  color: #7d838a;
-}
-
-.power-hint {
-  font-size: clamp(15px, 1.6vw, 20px);
-  color: #e3e6ea;
-  animation: breathe 2.6s ease-in-out infinite;
-}
-
-.power-name {
-  position: absolute;
-  top: calc(var(--top-safe) + 22px);
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: 0 16px;
-  text-align: center;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: #7b8188;
-  pointer-events: none;
-}
-
-.power-sound {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--bottom-safe) + 22px);
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid #2b2e33;
-  border-radius: 22px;
-  background: #0b0c0e;
-  color: #b9bec4;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.power-sound svg {
-  width: 20px;
-  height: 20px;
-}
-
-.power-sound:hover {
-  border-color: #4a4f56;
-  color: #fff;
-}
-
-.power[data-pressed="1"] .power-hint,
-.power[data-pressed="1"] .power-word,
-.power[data-pressed="1"] .power-name,
-.power[data-pressed="1"] .power-sound {
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
 /* boot sequence ----------------------------------------------------------- */
 
 .boot {
@@ -1605,9 +1492,5 @@ button {
   .xmb-layer,
   .opt-sheet {
     transition-duration: 1ms;
-  }
-  .power-hint {
-    animation: none;
-    opacity: 1;
   }
 }
